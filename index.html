@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/assets/icons/icon-192x192.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>House Lab</title>
+
+    <!-- PWA Web App Manifest -->
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- Theme color para iOS y Android browser chrome -->
+    <meta name="theme-color" content="#0d0e11" />
+
+    <!-- iOS / Safari PWA Support -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="House Lab" />
+    <link rel="apple-touch-icon" href="/assets/icons/icon-192x192.png" />
+    
+    <!-- Evitar zoom en iOS en focus de inputs -->
+    <style>
+      body {
+        background-color: #0d0e11;
+        color: #e4e6eb;
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+    <script>
+      // Registro del Service Worker para soporte PWA offline
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js')
+            .then(reg => console.log('[House Lab] Service Worker registrado con éxito. Scope: ', reg.scope))
+            .catch(err => console.error('[House Lab] Registro de Service Worker falló: ', err));
+        });
+      }
+    </script>
+  </body>
+</html>

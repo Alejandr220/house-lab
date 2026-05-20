@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Protocolo de 90 Días</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary": "#b9c8de",
+                        "on-surface-variant": "#bcc9cd",
+                        "surface-dim": "#0e1416",
+                        "primary-fixed": "#acedff",
+                        "primary-container": "#06b6d4",
+                        "error-container": "#93000a",
+                        "surface-container-high": "#252b2d",
+                        "secondary-fixed": "#d4e4fa",
+                        "on-primary-fixed": "#001f26",
+                        "surface-variant": "#303638",
+                        "surface-bright": "#343a3c",
+                        "on-secondary-container": "#a7b6cc",
+                        "inverse-surface": "#dee3e6",
+                        "tertiary-container": "#e89337",
+                        "on-secondary": "#233143",
+                        "primary-fixed-dim": "#4cd7f6",
+                        "surface-container-highest": "#303638",
+                        "secondary-fixed-dim": "#b9c8de",
+                        "background": "#0e1416",
+                        "outline-variant": "#3d494c",
+                        "tertiary-fixed": "#ffdcbf",
+                        "on-tertiary-container": "#5b3200",
+                        "on-surface": "#dee3e6",
+                        "error": "#ffb4ab",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#6a3b00",
+                        "surface-tint": "#4cd7f6",
+                        "surface-container-lowest": "#090f11",
+                        "on-primary-container": "#00424f",
+                        "on-background": "#dee3e6",
+                        "tertiary-fixed-dim": "#ffb873",
+                        "surface-container-low": "#171d1e",
+                        "tertiary": "#ffb873",
+                        "outline": "#869397",
+                        "inverse-primary": "#00687a",
+                        "on-primary-fixed-variant": "#004e5c",
+                        "surface": "#0e1416",
+                        "on-primary": "#003640",
+                        "surface-container": "#1b2122",
+                        "on-secondary-fixed-variant": "#39485a",
+                        "primary": "#4cd7f6",
+                        "on-tertiary-fixed": "#2d1600",
+                        "on-secondary-fixed": "#0d1c2d",
+                        "inverse-on-surface": "#2b3133",
+                        "on-tertiary": "#4b2800",
+                        "secondary-container": "#39485a",
+                        "on-error": "#690005"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "max-width": "1280px",
+                        "gutter": "16px",
+                        "margin": "24px",
+                        "unit": "4px",
+                        "panel-padding": "20px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "mono-data": ["monospace"],
+                        "body-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "logo": ["Inter"],
+                        "headline-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "label-caps": ["11px", { "lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "700" }],
+                        "mono-data": ["13px", { "lineHeight": "1.4", "fontWeight": "400" }],
+                        "body-lg": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "logo": ["24px", { "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #050509; }
+        .glass-panel {
+            background-color: rgba(16, 17, 25, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid #1e293b; /* Slate-800 */
+        }
+        .glowing-interactive:hover {
+            box-shadow: 0 0 15px rgba(76, 215, 246, 0.1);
+        }
+        .timeline-line {
+            width: 2px;
+            background: linear-gradient(to bottom, #4cd7f6 23%, #3d494c 23%);
+        }
+        .grid-bg {
+            background-image: 
+                linear-gradient(to right, rgba(61, 73, 76, 0.1) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(61, 73, 76, 0.1) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="text-on-background min-h-screen grid-bg pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin h-16 bg-surface/80 dark:bg-surface/80 backdrop-blur-md border-b border-outline-variant/30">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary dark:text-primary">biotech</span>
+<span class="font-logo text-logo text-primary dark:text-primary tracking-tight">HouseLab</span>
+</div>
+<div class="text-mono-data font-mono-data text-primary dark:text-primary">MASTERY: 67%</div>
+</header>
+<main class="pt-24 px-margin max-w-max-width mx-auto">
+<!-- Page Header -->
+<div class="mb-margin">
+<h1 class="text-headline-md font-headline-md text-on-surface mb-2">PROGRESO_CLÍNICO</h1>
+<div class="flex items-center gap-4">
+<div class="px-3 py-1 bg-surface-variant/50 border border-outline-variant/50 rounded flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[16px]">calendar_today</span>
+<span class="text-mono-data font-mono-data text-primary">DÍA 23 / 90</span>
+</div>
+<div class="h-1 flex-1 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[25%] shadow-[0_0_10px_rgba(76,215,246,0.5)]"></div>
+</div>
+</div>
+</div>
+<!-- Timeline Container -->
+<div class="relative ml-4 md:ml-8 border-l-2 border-outline-variant/30 pl-8 space-y-margin">
+<!-- Absolute Timeline Line active indicator -->
+<div class="absolute left-[-2px] top-0 bottom-0 timeline-line"></div>
+<!-- FASE 1: RECONOCIMIENTO -->
+<div class="relative group">
+<!-- Status Node -->
+<div class="absolute -left-[41px] top-2 w-5 h-5 rounded-full bg-surface border-2 border-primary flex items-center justify-center z-10 shadow-[0_0_10px_rgba(76,215,246,0.2)]">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+</div>
+<div class="glass-panel rounded-xl overflow-hidden transition-all duration-300">
+<!-- Panel Header -->
+<div class="bg-surface-variant/40 px-panel-padding py-3 flex justify-between items-center cursor-pointer border-b border-outline-variant/20 hover:bg-surface-variant/60" onclick="togglePhase('phase1')">
+<div>
+<span class="text-label-caps font-label-caps text-on-surface-variant mb-1 block">FASE 1</span>
+<h2 class="text-body-lg font-body-lg text-on-surface font-semibold">RECONOCIMIENTO</h2>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-mono-data font-mono-data text-primary">80%</span>
+<span class="material-symbols-outlined text-on-surface-variant transition-transform duration-300" id="icon-phase1">expand_less</span>
+</div>
+</div>
+<!-- Panel Content (Semanas) -->
+<div class="px-panel-padding py-4 space-y-4" id="phase1">
+<!-- Semana 1 -->
+<div class="flex items-center gap-4 bg-surface/50 p-3 rounded-lg border border-outline-variant/20">
+<div class="w-8 h-8 rounded bg-primary-container/20 flex items-center justify-center text-primary text-mono-data font-mono-data shrink-0">W1</div>
+<div class="flex-1">
+<div class="flex justify-between mb-1">
+<span class="text-body-sm font-body-sm text-on-surface">Auditoría Metabólica Inicial</span>
+<span class="text-label-caps font-label-caps text-[#4ade80]">COMPLETADO</span>
+</div>
+<div class="h-1 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-[#4ade80] w-full"></div>
+</div>
+</div>
+</div>
+<!-- Semana 2 -->
+<div class="flex items-center gap-4 bg-surface/50 p-3 rounded-lg border border-outline-variant/20">
+<div class="w-8 h-8 rounded bg-primary-container/20 flex items-center justify-center text-primary text-mono-data font-mono-data shrink-0">W2</div>
+<div class="flex-1">
+<div class="flex justify-between mb-1">
+<span class="text-body-sm font-body-sm text-on-surface">Calibración de Macronutrientes</span>
+<span class="text-label-caps font-label-caps text-[#4ade80]">COMPLETADO</span>
+</div>
+<div class="h-1 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-[#4ade80] w-full"></div>
+</div>
+</div>
+</div>
+<!-- Semana 3 -->
+<div class="flex items-center gap-4 bg-surface/50 p-3 rounded-lg border border-primary/30 shadow-[0_0_15px_rgba(76,215,246,0.05)]">
+<div class="w-8 h-8 rounded bg-primary flex items-center justify-center text-on-primary text-mono-data font-mono-data shrink-0">W3</div>
+<div class="flex-1">
+<div class="flex justify-between mb-1">
+<span class="text-body-sm font-body-sm text-on-surface">Resíntesis de Hábitos de Sueño</span>
+<span class="text-label-caps font-label-caps text-primary animate-pulse">EN CURSO</span>
+</div>
+<div class="h-1 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[60%]"></div>
+</div>
+</div>
+</div>
+<!-- Semana 4 -->
+<div class="flex items-center gap-4 bg-surface/20 p-3 rounded-lg border border-outline-variant/10 opacity-70">
+<div class="w-8 h-8 rounded bg-surface-variant flex items-center justify-center text-on-surface-variant text-mono-data font-mono-data shrink-0">W4</div>
+<div class="flex-1">
+<div class="flex justify-between mb-1">
+<span class="text-body-sm font-body-sm text-on-surface-variant">Evaluación Biométrica</span>
+<span class="text-label-caps font-label-caps text-on-surface-variant">PENDIENTE</span>
+</div>
+<div class="h-1 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-outline w-[0%]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- FASE 2: PRODUCCIÓN -->
+<div class="relative group">
+<!-- Status Node -->
+<div class="absolute -left-[41px] top-2 w-5 h-5 rounded-full bg-surface border-2 border-outline-variant flex items-center justify-center z-10">
+</div>
+<div class="glass-panel rounded-xl overflow-hidden opacity-90 transition-all duration-300">
+<div class="bg-surface-variant/30 px-panel-padding py-3 flex justify-between items-center cursor-pointer border-b border-outline-variant/10 hover:bg-surface-variant/50" onclick="togglePhase('phase2')">
+<div>
+<span class="text-label-caps font-label-caps text-on-surface-variant mb-1 block">FASE 2</span>
+<h2 class="text-body-lg font-body-lg text-on-surface font-semibold text-on-surface/80">PRODUCCIÓN</h2>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-mono-data font-mono-data text-on-surface-variant">23%</span>
+<span class="material-symbols-outlined text-on-surface-variant transition-transform duration-300 rotate-180" id="icon-phase2">expand_less</span>
+</div>
+</div>
+<div class="px-panel-padding py-4 space-y-4 hidden" id="phase2">
+<div class="flex items-center gap-4 bg-surface/20 p-3 rounded-lg border border-outline-variant/10 opacity-70">
+<div class="w-8 h-8 rounded bg-surface-variant flex items-center justify-center text-on-surface-variant text-mono-data font-mono-data shrink-0">W5</div>
+<div class="flex-1">
+<div class="flex justify-between mb-1">
+<span class="text-body-sm font-body-sm text-on-surface-variant">Sobrecarga Progresiva</span>
+<span class="text-label-caps font-label-caps text-on-surface-variant">PENDIENTE</span>
+</div>
+<div class="h-1 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-outline w-[0%]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- FASE 3: INTEGRACIÓN (BLOQUEADO) -->
+<div class="relative group">
+<!-- Status Node -->
+<div class="absolute -left-[41px] top-2 w-5 h-5 rounded-full bg-surface border-2 border-outline-variant/30 flex items-center justify-center z-10">
+<span class="material-symbols-outlined text-[12px] text-outline-variant/50">lock</span>
+</div>
+<div class="glass-panel rounded-xl overflow-hidden opacity-50 grayscale border-outline-variant/20">
+<div class="bg-surface-variant/20 px-panel-padding py-3 flex justify-between items-center cursor-not-allowed">
+<div>
+<span class="text-label-caps font-label-caps text-outline-variant mb-1 block">FASE 3</span>
+<h2 class="text-body-lg font-body-lg text-outline font-semibold">INTEGRACIÓN</h2>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-label-caps font-label-caps text-outline-variant">BLOQUEADO</span>
+<span class="material-symbols-outlined text-outline-variant">lock</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-surface-container-low/90 dark:bg-surface-container-low/90 backdrop-blur-xl border-t border-outline-variant/20 rounded-t-xl md:hidden"><!-- Laboratorio -->
+<div class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:text-primary transition-all cursor-pointer">
+<span class="material-symbols-outlined mb-1">science</span>
+<span class="text-label-caps font-label-caps">LABORATORIO</span>
+</div>
+<!-- Hoy -->
+<div class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:text-primary transition-all cursor-pointer">
+<span class="material-symbols-outlined mb-1">calendar_today</span>
+<span class="text-label-caps font-label-caps">HOY</span>
+</div>
+<!-- Métricas -->
+<div class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:text-primary transition-all cursor-pointer">
+<span class="material-symbols-outlined mb-1">analytics</span>
+<span class="text-label-caps font-label-caps">MÉTRICAS</span>
+</div>
+<!-- Historial (Active) -->
+<div class="flex flex-col items-center justify-center text-primary bg-primary-container/10 rounded-xl px-3 py-1 shadow-[0_0_15px_rgba(76,215,246,0.1)] cursor-pointer active:scale-90 duration-150">
+<span class="material-symbols-outlined mb-1">history</span>
+<span class="text-label-caps font-label-caps">HISTORIAL</span>
+</div>
+<!-- Ajustes -->
+<div class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:text-primary transition-all cursor-pointer">
+<span class="material-symbols-outlined mb-1">settings</span>
+<span class="text-label-caps font-label-caps">AJUSTES</span>
+</div></nav>
+<script>
+        function togglePhase(id) {
+            const content = document.getElementById(id);
+            const icon = document.getElementById('icon-' + id);
+            
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                icon.classList.remove('rotate-180');
+            } else {
+                content.classList.add('hidden');
+                icon.classList.add('rotate-180');
+            }
+        }
+    </script>
+</body></html>

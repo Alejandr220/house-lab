@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sin Conexión - House Lab</title>
+  <style>
+    body {
+      background-color: #0d0e11;
+      color: #e4e6eb;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+    .container {
+      max-width: 400px;
+      padding: 30px;
+      background-color: #16181d;
+      border: 1px solid #2d3139;
+      border-radius: 12px;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+    }
+    h1 {
+      font-size: 1.8rem;
+      margin-top: 0;
+      margin-bottom: 10px;
+      color: #ffffff;
+      letter-spacing: -0.03em;
+    }
+    p {
+      color: #9ca3af;
+      line-height: 1.5;
+      font-size: 0.95rem;
+      margin-bottom: 25px;
+    }
+    .icon {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      color: #f78166;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 20px;
+      background-color: #21262e;
+      border: 1px solid #2d3139;
+      border-radius: 8px;
+      color: #e4e6eb;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.2s;
+    }
+    .btn:active {
+      background-color: #30363d;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="icon">⚡</div>
+    <h1>Sin conexión de red</h1>
+    <p>House Lab requiere acceso a internet para comunicarse con el motor de IA de Gemini y evaluar tus respuestas en tiempo real.</p>
+    <button class="btn" onclick="window.location.reload()">Reintentar conexión</button>
+  </div>
+</body>
+</html>

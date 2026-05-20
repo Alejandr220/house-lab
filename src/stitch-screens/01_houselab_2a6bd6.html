@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Banco de Frases - HouseLab</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config from Design System -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary": "#b9c8de",
+                        "on-surface-variant": "#bcc9cd",
+                        "surface-dim": "#0e1416",
+                        "primary-fixed": "#acedff",
+                        "primary-container": "#06b6d4",
+                        "error-container": "#93000a",
+                        "surface-container-high": "#252b2d",
+                        "secondary-fixed": "#d4e4fa",
+                        "on-primary-fixed": "#001f26",
+                        "surface-variant": "#303638",
+                        "surface-bright": "#343a3c",
+                        "on-secondary-container": "#a7b6cc",
+                        "inverse-surface": "#dee3e6",
+                        "tertiary-container": "#e89337",
+                        "on-secondary": "#233143",
+                        "primary-fixed-dim": "#4cd7f6",
+                        "surface-container-highest": "#303638",
+                        "secondary-fixed-dim": "#b9c8de",
+                        "background": "#0e1416",
+                        "outline-variant": "#3d494c",
+                        "tertiary-fixed": "#ffdcbf",
+                        "on-tertiary-container": "#5b3200",
+                        "on-surface": "#dee3e6",
+                        "error": "#ffb4ab",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#6a3b00",
+                        "surface-tint": "#4cd7f6",
+                        "surface-container-lowest": "#090f11",
+                        "on-primary-container": "#00424f",
+                        "on-background": "#dee3e6",
+                        "tertiary-fixed-dim": "#ffb873",
+                        "surface-container-low": "#171d1e",
+                        "tertiary": "#ffb873",
+                        "outline": "#869397",
+                        "inverse-primary": "#00687a",
+                        "on-primary-fixed-variant": "#004e5c",
+                        "surface": "#0e1416",
+                        "on-primary": "#003640",
+                        "surface-container": "#1b2122",
+                        "on-secondary-fixed-variant": "#39485a",
+                        "primary": "#4cd7f6",
+                        "on-tertiary-fixed": "#2d1600",
+                        "on-secondary-fixed": "#0d1c2d",
+                        "inverse-on-surface": "#2b3133",
+                        "on-tertiary": "#4b2800",
+                        "secondary-container": "#39485a",
+                        "on-error": "#690005"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "max-width": "1280px",
+                        "gutter": "16px",
+                        "margin": "24px",
+                        "unit": "4px",
+                        "panel-padding": "20px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "mono-data": ["monospace"],
+                        "body-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "logo": ["Inter"],
+                        "headline-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "label-caps": ["11px", { "lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "700" }],
+                        "mono-data": ["13px", { "lineHeight": "1.4", "fontWeight": "400" }],
+                        "body-lg": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "logo": ["24px", { "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Custom utilities for clinical look */
+        .glass-panel {
+            backdrop-filter: blur(12px);
+            background-color: rgba(16, 17, 25, 0.8); /* Closer to spec */
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen font-body-sm flex flex-col antialiased">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin h-16 bg-surface/80 dark:bg-surface/80 backdrop-blur-md border-b border-outline-variant/30 text-primary dark:text-primary">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="biotech">biotech</span>
+<h1 class="font-logo text-logo text-primary dark:text-primary tracking-tight">HouseLab</h1>
+</div>
+<div class="font-mono-data text-mono-data text-on-surface-variant flex items-center gap-2">
+<span>MASTERY: 67%</span>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow pt-24 pb-24 max-w-max-width mx-auto w-full">
+<!-- Metadata & Context Header -->
+<div class="px-margin mb-4 flex justify-between items-end">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-1">Banco de Frases</h2>
+<div class="font-mono-data text-mono-data text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">database</span>
+                    127 REGISTROS ENCONTRADOS
+                </div>
+</div>
+</div>
+<!-- Horizontal Filters -->
+<div class="px-margin mb-6 overflow-x-auto hide-scrollbar">
+<div class="flex gap-2 w-max pb-2">
+<button class="px-4 py-2 rounded-full bg-primary-container text-on-primary-container font-label-caps text-label-caps flex items-center gap-1 hover:bg-primary-container/80 transition-colors shadow-[0_0_10px_rgba(6,182,212,0.3)] border border-primary/50">
+                    TODAS
+                </button>
+<button class="px-4 py-2 rounded-full bg-surface-variant text-on-surface-variant font-label-caps text-label-caps border border-outline-variant hover:border-outline hover:text-on-surface transition-colors">
+                    INVERSIÓN
+                </button>
+<button class="px-4 py-2 rounded-full bg-surface-variant text-on-surface-variant font-label-caps text-label-caps border border-outline-variant hover:border-outline hover:text-on-surface transition-colors">
+                    ELOGIO_VENENOSO
+                </button>
+<button class="px-4 py-2 rounded-full bg-surface-variant text-on-surface-variant font-label-caps text-label-caps border border-outline-variant hover:border-outline hover:text-on-surface transition-colors">
+                    ACEPTACIÓN
+                </button>
+<button class="px-4 py-2 rounded-full bg-surface-variant text-on-surface-variant font-label-caps text-label-caps border border-outline-variant hover:border-outline hover:text-on-surface transition-colors">
+                    REDUCCIÓN
+                </button>
+<button class="px-4 py-2 rounded-full bg-surface-variant text-on-surface-variant font-label-caps text-label-caps border border-outline-variant hover:border-outline hover:text-on-surface transition-colors">
+                    PROYECCIÓN
+                </button>
+<button class="px-4 py-2 rounded-full bg-surface-variant text-on-surface-variant font-label-caps text-label-caps border border-outline-variant hover:border-outline hover:text-on-surface transition-colors">
+                    ESPEJO_BRUTAL
+                </button>
+</div>
+</div>
+<!-- Cards Grid -->
+<div class="px-margin grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Expediente Card 1 -->
+<div class="bg-surface-container-low/80 backdrop-blur-md border border-outline-variant rounded-xl flex flex-col overflow-hidden group hover:border-outline transition-colors relative">
+<!-- Top Bar -->
+<div class="bg-surface-variant/80 px-3 py-2 flex justify-between items-center border-b border-outline-variant/50">
+<div class="font-mono-data text-mono-data text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">description</span>
+                        REF-092
+                    </div>
+<div class="flex items-center gap-3">
+<span class="font-mono-data text-mono-data text-primary">SC: 94%</span>
+<span class="material-symbols-outlined text-[18px] text-tertiary" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<!-- Body -->
+<div class="p-panel-padding flex flex-col flex-grow">
+<div class="mb-3">
+<span class="inline-block px-2 py-1 rounded-sm bg-error-container/10 border border-error-container/50 text-error font-label-caps text-label-caps w-max">
+                            INVERSIÓN
+                        </span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface italic mb-4">
+                        "Es fascinante cómo tu diagnóstico ignora el único síntoma que realmente importa. Pero claro, la mediocridad tiene su propio confort."
+                    </p>
+<div class="mt-auto">
+<p class="font-body-sm text-body-sm text-on-surface-variant/60">
+                            Contexto: Respuesta a un colega que presenta una teoría incompleta con excesiva confianza.
+                        </p>
+</div>
+</div>
+<!-- Actions -->
+<div class="px-panel-padding py-3 border-t border-outline-variant/30 flex justify-between bg-surface-container-highest/30"><button class="flex items-center gap-1 text-on-surface-variant hover:text-primary transition-colors font-label-caps text-label-caps group-hover:text-primary/70"><span class="material-symbols-outlined text-[16px]">content_copy</span> COPIAR</button><button class="flex items-center gap-1 text-on-surface-variant hover:text-primary transition-colors font-label-caps text-label-caps"><span class="material-symbols-outlined text-[16px]">chat</span> WHATSAPP</button><button class="flex items-center gap-1 text-on-surface-variant hover:text-primary transition-colors font-label-caps text-label-caps"><span class="material-symbols-outlined text-[16px]">edit_note</span> NOTAS</button><button class="flex items-center gap-1 text-on-surface-variant hover:text-primary transition-colors font-label-caps text-label-caps"><span class="material-symbols-outlined text-[16px]">share</span> COMPARTIR</button></div>
+</div>
+<!-- Expediente Card 2 -->
+<div class="bg-surface-container-low/80 backdrop-blur-md border border-outline-variant rounded-xl flex flex-col overflow-hidden group hover:border-outline transition-colors relative">
+<!-- Top Bar -->
+<div class="bg-surface-variant/80 px-3 py-2 flex justify-between items-center border-b border-outline-variant/50">
+<div class="font-mono-data text-mono-data text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">description</span>
+                        REF-041
+                    </div>
+<div class="flex items-center gap-3">
+<span class="font-mono-data text-mono-data text-primary">SC: 88%</span>
+<span class="material-symbols-outlined text-[18px] text-tertiary" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<!-- Body -->
+<div class="p-panel-padding flex flex-col flex-grow">
+<div class="mb-3">
+<span class="inline-block px-2 py-1 rounded-sm bg-primary-container/10 border border-primary-container/50 text-primary-fixed-dim font-label-caps text-label-caps w-max">
+                            ESPEJO_BRUTAL
+                        </span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface italic mb-4">
+                        "Estás proyectando tus propias inseguridades clínicas en este paciente. Analiza tu ego antes de recetar."
+                    </p>
+<div class="mt-auto">
+<p class="font-body-sm text-body-sm text-on-surface-variant/60">
+                            Contexto: Confrontación directa ante un error de juicio basado en prejuicios personales del interlocutor.
+                        </p>
+</div>
+</div>
+<!-- Actions -->
+<div class="px-panel-padding py-3 border-t border-outline-variant/30 flex justify-between bg-surface-container-highest/30"><button class="flex items-center gap-1 text-on-surface-variant hover:text-primary transition-colors font-label-caps text-label-caps group-hover:text-primary/70"><span class="material-symbols-outlined text-[16px]">content_copy</span> COPIAR</button><button class="flex items-center gap-1 text-on-surface-variant hover:text-primary transition-colors font-label-caps text-label-caps"><span class="material-symbols-outlined text-[16px]">chat</span> WHATSAPP</button><button class="flex items-center gap-1 text-on-surface-variant hover:text-primary transition-colors font-label-caps text-label-caps"><span class="material-symbols-outlined text-[16px]">edit_note</span> NOTAS</button><button class="flex items-center gap-1 text-on-surface-variant hover:text-primary transition-colors font-label-caps text-label-caps"><span class="material-symbols-outlined text-[16px]">share</span> COMPARTIR</button></div>
+</div>
+<!-- Expediente Card 3 -->
+<div class="bg-surface-container-low/80 backdrop-blur-md border border-outline-variant rounded-xl flex flex-col overflow-hidden group hover:border-outline transition-colors relative">
+<!-- Top Bar -->
+<div class="bg-surface-variant/80 px-3 py-2 flex justify-between items-center border-b border-outline-variant/50">
+<div class="font-mono-data text-mono-data text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">description</span>
+                        REF-112
+                    </div>
+<div class="flex items-center gap-3">
+<span class="font-mono-data text-mono-data text-primary">SC: 91%</span>
+<span class="material-symbols-outlined text-[18px] text-tertiary" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<!-- Body -->
+<div class="p-panel-padding flex flex-col flex-grow">
+<div class="mb-3">
+<span class="inline-block px-2 py-1 rounded-sm bg-tertiary-container/10 border border-tertiary-container/50 text-tertiary font-label-caps text-label-caps w-max">
+                            ELOGIO_VENENOSO
+                        </span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface italic mb-4">
+                        "Es admirable tu persistencia en aferrarte a un protocolo obsoleto. Requiere un tipo especial de valentía ignorar los datos."
+                    </p>
+<div class="mt-auto">
+<p class="font-body-sm text-body-sm text-on-surface-variant/60">
+                            Contexto: Desarticulación de autoridad burocrática mediante sarcasmo sutil durante una revisión de casos.
+                        </p>
+</div>
+</div>
+<!-- Actions -->
+<div class="px-panel-padding py-3 border-t border-outline-variant/30 flex justify-between bg-surface-container-highest/30"><button class="flex items-center gap-1 text-on-surface-variant hover:text-primary transition-colors font-label-caps text-label-caps group-hover:text-primary/70"><span class="material-symbols-outlined text-[16px]">content_copy</span> COPIAR</button><button class="flex items-center gap-1 text-on-surface-variant hover:text-primary transition-colors font-label-caps text-label-caps"><span class="material-symbols-outlined text-[16px]">chat</span> WHATSAPP</button><button class="flex items-center gap-1 text-on-surface-variant hover:text-primary transition-colors font-label-caps text-label-caps"><span class="material-symbols-outlined text-[16px]">edit_note</span> NOTAS</button><button class="flex items-center gap-1 text-on-surface-variant hover:text-primary transition-colors font-label-caps text-label-caps"><span class="material-symbols-outlined text-[16px]">share</span> COMPARTIR</button></div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-surface-container-low/90 dark:bg-surface-container-low/90 backdrop-blur-xl border-t border-outline-variant/20 md:hidden"><a class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:text-primary transition-all" href="#"><span class="material-symbols-outlined">science</span><span class="text-label-caps font-label-caps mt-1">LABORATORIO</span></a><a class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:text-primary transition-all" href="#"><span class="material-symbols-outlined">calendar_today</span><span class="text-label-caps font-label-caps mt-1">HOY</span></a><a class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:text-primary transition-all" href="#"><span class="material-symbols-outlined">analytics</span><span class="text-label-caps font-label-caps mt-1">MÉTRICAS</span></a><a class="flex flex-col items-center justify-center text-primary bg-primary-container/10 rounded-xl px-3 py-1 shadow-[0_0_15px_rgba(76,215,246,0.1)] active-nav-item" href="#"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">history</span><span class="text-label-caps font-label-caps mt-1">HISTORIAL</span></a><a class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:text-primary transition-all" href="#"><span class="material-symbols-outlined">settings</span><span class="text-label-caps font-label-caps mt-1">AJUSTES</span></a></nav>
+<!-- Navigation placeholder for desktop (to maintain layout integrity if viewed on larger screens, though prompt specifies mobile priority) -->
+<nav class="hidden md:flex fixed top-16 left-0 h-[calc(100vh-64px)] w-20 flex-col items-center py-8 gap-8 border-r border-outline-variant/20 bg-surface/50 backdrop-blur-sm z-40">
+<a class="text-on-surface-variant/60 hover:text-primary transition-all" href="#" title="Laboratorio"><span class="material-symbols-outlined">science</span></a>
+<a class="text-on-surface-variant/60 hover:text-primary transition-all" href="#" title="Hoy"><span class="material-symbols-outlined">calendar_today</span></a>
+<a class="text-on-surface-variant/60 hover:text-primary transition-all" href="#" title="Métricas"><span class="material-symbols-outlined">analytics</span></a>
+<a class="text-primary bg-primary-container/10 p-2 rounded-xl shadow-[0_0_15px_rgba(76,215,246,0.1)]" href="#" title="Historial"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">history</span></a>
+<div class="mt-auto">
+<a class="text-on-surface-variant/60 hover:text-primary transition-all" href="#" title="Ajustes"><span class="material-symbols-outlined">settings</span></a>
+</div>
+</nav>
+</body></html>
